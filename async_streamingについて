@@ -1,0 +1,27 @@
+phone.protoについて
+メッセージ型のCallInfo
+・セッションIDは1固定
+・mediaは2固定(mediaがなんなのかよくわからない)
+
+メッセージ型のCallState
+・データ列挙型のStateを持つ
+・stateパターンのstateを持つ
+★データ列挙型State
+・初期状態は、0
+・新しく作る時は、1
+・通信がつながっているときは、6
+・通信が閉じた時は、7
+★Stateパターンstate
+・Stateパターンは、状態ごとにクラスを作成し、その状態のクラスごとに振る舞いを変えるデザインパターン
+・stateは初期値2を持つ
+
+メッセージ型のStreamCallRequest
+・phone_number = 1がわからん
+
+メッセージ型のStreamCallResponse
+・call_info = 1からセッションIDをもっていることがわかる
+・call_state = 2からリクエストのクラスごとに振る舞いを変えることがわかる
+
+Phoneサービス
+・サーバに対して、stream型のStreamCallRequestを投げる
+・クライアントに対して、stream型のStreamCallResponseを返す(セッションIDを持ち、クラスごとに振る舞いが変わる)
